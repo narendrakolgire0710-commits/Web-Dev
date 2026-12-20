@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="project1.css" />
+    <title>Student Information</title>
+  </head>
+  <body>
+    <h1>Student information</h1>
+    <div>
+      <!-- <h2>Student name</h2> -->
+<label>Student Name:</label>
+<input type="text" id="studentName" placeholder="Enter Student Name" />
+
+<br /><br />
+
+<lable>Class:</lable>
+<select name="Class">
+  <option>First Year</option>
+  <option>Second Year</option>
+  <option>Third Year</option>
+  <option>Fourth Year</option>
+</select>
+
+<br><br>
+
+
+<label>Department:</label>
+<select name="Department">
+  <option>Select Department</option>
+  <option>Computer Science engineering</option>
+  <option>Software engineering</option>
+  <option>IT engineering</option>
+  <option>AIML engineering</option>
+  <option>Data science enginnering</option>
+  <option>Mechanical engineering</option>
+  <option>Civil engineering</option>
+</select>
+
+<br /><br />
+<div>
+  <label>CGPA</label>
+  <input placeholder="Enter CGPA" />
+  <select name="marks">
+    <label></label>
+    <option>FY</option>
+    <option>SY</option>
+    <option>TY</option>
+  </select>
+</div>
+<br /><br />
+
+<label>Project title</label>
+<input placeholder="Write final project name" />
+
+<br /><br />
+
+<label>Address</label>
+<input type="text" id="Address" placeholder="Enter your current Address" />
+
+<br /><br />
+
+<input type="submit" value="Save" />
+
+<script>
+
+window.addEventListener("load", function () {
+
+    // Find the Save button from HTML
+    const saveButton =
+        document.querySelector('input[type="submit"]');
+
+
+    // This code runs when we click the Save button
+    saveButton.addEventListener("click", function (event) {
+
+        // Stop the page from refreshing
+        event.preventDefault();
+
+
+        // Get Student Name from HTML
+        const studentName =
+            document.getElementById("studentName").value;
+
+
+        // Get Class from HTML
+        const studentClass =
+            document.querySelector('select[name="Class"]').value;
+
+
+        // Get Department from HTML
+        const department =
+            document.querySelector(
+                'select[name="Department"]'
+            ).value;
+
+
+        // Get CGPA from HTML
+        const cgpa =
+            document.querySelector(
+                'input[placeholder="Enter CGPA"]'
+            ).value;
+
+
+        // Get FY / SY / TY from HTML
+        const year =
+            document.querySelector(
+                'select[name="marks"]'
+            ).value;
+
+
+        // Get Project Title from HTML
+        const project =
+            document.querySelector(
+                'input[placeholder="Write final project name"]'
+            ).value;
+
+
+        // Get Address from HTML
+        const address =
+            document.getElementById("Address").value;
+
+
+        // Create an object containing
+        // all information of one student
+        const student = {
+
+            name: studentName,
+
+            class: studentClass,
+
+            department: department,
+
+            cgpa: cgpa,
+
+            year: year,
+
+            project: project,
+
+            address: address
+
+        };
+
+
+        // Get previously saved students
+        // If there are no students, create an empty array
+        let students =
+            JSON.parse(
+                localStorage.getItem("students")
+            ) || [];
+
+
+        // Add the new student to the students array
+        // This allows us to save multiple students
+        students.push(student);
+
+
+        // Save all students in localStorage
+        // JSON.stringify converts JavaScript data into JSON text
+        localStorage.setItem(
+            "students",
+            JSON.stringify(students)
+        );
+
+
+        // Convert all students into JSON format
+        // null = no special conversion
+        // 2 = makes JSON easy to read
+        const jsonData =
+            JSON.stringify(
+                students,
+                null,
+                2
+            );
+
+
+        // Create a file from the JSON data
+        const file =
+            new Blob(
+                [jsonData],
+                {
+                    type: "application/json"
+                }
+            );
+
+
+        // Create a temporary download link
+        const link =
+            document.createElement("a");
+
+
+        // Connect the JSON file to the link
+        link.href =
+            URL.createObjectURL(file);
+
+
+        // Give the downloaded file a name
+        link.download =
+            "students.json";
+
+
+        // Automatically click the link
+        // This downloads the JSON file
+        link.click();
+
+
+        // Show a message after saving
+        alert("Student information saved successfully!");
+
+    });
+
+});
+
+</script>
+  </body>
+</html>
