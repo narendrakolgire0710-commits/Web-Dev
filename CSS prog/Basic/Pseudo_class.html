@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        a:link{
+            color: rgb(72, 72, 202);
+        }
+        a:hover{
+            color: brown;
+            font-size: large;
+        }
+        a:active{
+            font-size: large;
+            color: chocolate;
+        }
+        /* a:visited{
+            color: blue;
+        } */
+
+        li:hover{
+            background-color: yellow;
+            font-size: large;
+        }
+
+        li:not(:hover){
+            background-color: rgb(172, 172, 185);
+        }
+        li:nth-child(2){
+            color: brown;
+        }
+        p{
+            height: 20px;
+            width: 50px;
+        }
+        #greeting p{
+            background-color: darkcyan;
+            display: none;
+        }
+        #greeting:hover p{
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    
+    <h2>Google link</h2>
+    <a href="https://google.com">Google</a>
+
+    <ul>
+        <li>This is #1</li>
+        <li>This is #2</li>
+        <li>This is #3</li>
+        <li>This is #4</li>
+        <li>This is #5</li>
+        <li>This is #6</li>
+        <li>This is #7</li>
+        <li>This is #8</li>
+        <li>This is #9</li>
+
+    </ul>
+    <div id="greeting">Hover here
+        <p>MESSI</p>
+    </div>
+</body>
+</html>
