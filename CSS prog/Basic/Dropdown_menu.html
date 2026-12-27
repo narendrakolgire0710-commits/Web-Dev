@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .dropdown{
+            display: inline-block;
+        }
+        .dropdown button{
+            background-color: rgb(214, 211, 205);
+            padding: 10px;
+            border: none;
+            cursor: pointer;
+        }
+        .dropdown a{
+            display: block;
+            color: black;
+            text-decoration: none;
+            padding: 5px 5px;
+        }
+
+        .dropdown .content{
+            display: none;
+            position: absolute;
+            background-color: rgb(239, 238, 238);
+            min-width: 75px;
+            box-shadow: 2px 3px 5px rgba(0, 0, 0, 0.414);
+        }
+
+        .dropdown:hover .content{
+            display: block;
+        }
+        .dropdown:hover button{
+            background-color: rgb(140, 167, 167);
+        }
+        .dropdown a:hover{
+            background-color: azure;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dropdown">
+        <button>Food</button>
+        <div class="content">
+            <a href="">Apple</a>
+            <a href="">banana</a>
+            <a href="">grapes</a>
+        </div>
+    </div>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Magnam eius deleniti numquam corporis exercitationem. Adipisci, expedita! Quod laborum a, eaque eum ex corrupti optio. Suscipit atque doloremque aspernatur vel autem!</p>
+    
+</body>
+</html>
