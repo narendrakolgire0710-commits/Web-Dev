@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+
+    <style>
+        h1::first-letter{
+            font-style: italic;
+            font-size: 2em;
+        }
+        .pagination{
+            text-align: center;
+
+        }
+        .pagination a{
+            color: black;
+            text-decoration: none;
+            padding: 8px 15px;
+            display: inline-block;
+        }
+
+        .pagination a.active{
+            background-color: rgb(81, 207, 102);
+            font-weight: bolder;
+            border-radius: 5px;
+        }
+        .pagination a:hover:not(.active){
+            background-color: rgb(126, 126, 126);
+            
+        }
+
+    </style>
+  </head>
+  <body>
+    <!-- Pagination : It is method by which a document is sepearted into 
+     pages andnumbers are given -->
+
+    <h1>This is Page No.1</h1>
+
+    <p>
+      Lorem ipsum dolor sit amet consectetur adipisicing elit. Minus, quibusdam
+      pariatur reiciendis delectus modi voluptas voluptatem, ullam nobis
+      perferendis id laboriosam totam possimus animi facilis ipsam. Totam cum
+      quae cumque?
+    </p>
+
+    <div class="pagination">
+        <a href="Position.html"><</a>
+        <a href="Position.html" class="active">1</a>
+        <a href="Pseudo_class.html">2</a>
+        <a href="Pseudo_element.html">3</a>
+        <a href="Shadows.html">4</a>
+        <a href="selectors.html">5</a>
+        <a href="Display_properyt.html">6</a>
+        <a href="Display_properyt.html">></a>
+    </div>
+  </body>
+</html>
