@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+
+    <style>
+        h1::first-letter{
+            font-size: 2em;
+            font-style: italic;
+        }
+        p::first-line{
+            background-color: aqua;
+        }
+        p::selection{
+            color: rgb(244, 249, 253);
+            background-color: brown;
+        }
+        #fruit li::before{
+            content: "→";
+        }
+        #apple::after{
+            content: "🍎";
+        }
+        #banana::after{
+            content: "🍌";
+        }
+        #grapes::after{
+            content: "🍇";
+        }      
+        #fruit li::marker{
+            content: "*";
+        }
+        
+    </style>
+  </head>
+  <body>
+    <!-- Pseudo Element:Keyword added after a selector that is used to style
+     a specific part of an element
+     
+     selector::Pseudo-element
+     -->
+
+    <h1>Narendra</h1>
+    <p>
+      Lorem ipsum dolor sit amet consectetur adipisicing elit. Excepturi
+      tempora, quidem fugit quia officia omnis voluptate nam facilis dolorum
+      laudantium! Maxime laborum dolorum harum illo culpa omnis consequuntur ex
+      praesentium.
+    </p>
+    <ul id="fruit">
+        <li id="apple">Apple</li>
+        <li id="banana">Banana</li>
+        <li id="grapes">Grapes</li>
+
+    </ul>
+  </body>
+</html>
